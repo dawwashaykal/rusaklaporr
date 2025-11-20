@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kirim Laporan Jalan Rusak</title>
+    <style>
+ 
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #333;
+            overflow-x: hidden;
+            animation: fadeIn 1s ease-in;
+           
+            background: linear-gradient(-45deg, #0f4c75, #3282b8, #bbe1fa, #1b262c);
+            background-size: 400% 400%;
+            animation: gradientShift 10s ease infinite;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 50px auto;
+            background: #fff;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            padding: 30px;
+            animation: slideUp 0.8s ease-out;
+            transition: box-shadow 0.5s ease;
+        }
+        .container:hover {
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .logo {
+            width: 200px;
+            height: auto; /* Mengubah ke auto agar proporsional */
+            margin: 0 auto 30px;
+            display: block;
+            animation: bounceIn 1s ease-out;
+        }
+        h1 {
+            font-family: Georgia, 'Times New Roman', Times, serif;
+            text-align: center;
+            color: #4a4a4a;
+            margin-bottom: 20px;
+            font-size: 2.3em;
+            animation: bounceIn 1s ease-out;
+        }
+        @keyframes bounceIn {
+            0% { transform: scale(0.3); opacity: 0; }
+            50% { transform: scale(1.05); }
+            70% { transform: scale(0.9); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+        }
+        label {
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #555;
+        }
+        input, textarea {
+            width: 100%; /* Menambahkan width 100% untuk responsif */
+            padding: 12px;
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+        input:focus, textarea:focus {
+            border-color: #3282b8;
+            box-shadow: 0 0 10px rgba(50, 130, 184, 0.3);
+            outline: none;
+        }
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        button {
+            width: 100%; /* Mengubah ke 100% untuk responsif, menghilangkan fixed width */
+            max-width: 500px; /* Menambahkan max-width untuk batas di desktop */
+            padding: 15px;
+            background: linear-gradient(135deg, #3282b8, #0f4c75);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.2em;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s, background 0.3s;
+            animation: pulse 2s infinite;
+            display: block;
+            margin: 10px auto;
+        }
+        button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            background: linear-gradient(135deg, #0494f3, #69bef7);
+        }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(60, 176, 253, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(50, 130, 184, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(50, 130, 184, 0); }
+        }
+
+        /* Media query untuk tablet dan mobile */
+        @media (max-width: 768px) {
+            .container {
+                margin: 20px;
+                padding: 20px;
+            }
+            h1 {
+                font-size: 2em;
+            }
+            .logo {
+                width: 150px; /* Mengurangi ukuran logo di mobile */
+            }
+            button {
+                font-size: 1em; /* Mengurangi font size tombol di mobile */
+                padding: 12px; /* Mengurangi padding tombol di mobile */
+            }
+        }
+
+        /* Media query tambahan untuk desktop besar */
+        @media (min-width: 1200px) {
+            .container {
+                max-width: 800px; /* Memperbesar container di desktop besar */
+                padding: 40px;
+            }
+            h1 {
+                font-size: 2.5em;
+            }
+            .logo {
+                width: 250px; /* Memperbesar logo di desktop */
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <img src="logo.png" alt="Logo SMK Negeri 2 Mojokerto" class="logo">
+        <h1>Kirim Laporan Jalan Rusak</h1>
+        
+
+        
+        <form id="reportForm" novalidate>
+
+            <label for="location">Lokasi Jalan Rusak:</label>
+            <input type="text" id="location" placeholder="Masukkan lokasi">
+
+            <label for="description">Deskripsi Kerusakan Jalan:</label>
+            <textarea id="description" placeholder="Jelaskan kondisi jalan rusak..."></textarea>
+
+            <label for="photo">Upload Foto Jalan yang Rusak:</label>
+            <input type="file" id="photo" accept="image/*">
+
+            <button type="submit">Kirim Laporan</button>
+              
+                <div class="button"> <button type="button" class="back-button" onclick="window.location.href='laporan2.html'">Lihat Perbaikan Sebelumnya</button>
+        </form>
+    </div>
+
+    <script>
+       
+        document.getElementById('reportForm').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+            }
+        });
+
+        document.getElementById('reportForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            const location = document.getElementById('location').value.trim();
+            const description = document.getElementById('description').value.trim();
+            const photoInput = document.getElementById('photo');
+
+            
+            if (!location || !description) {
+                alert("Mohon lengkapi lokasi & deskripsi sebelum mengirim laporan.");
+                return;
+            }
+
+            let photo = null;
+            if (photoInput.files[0]) {
+                photo = URL.createObjectURL(photoInput.files[0]);
+            }
+
+            const reports = JSON.parse(localStorage.getItem('roadReports')) || [];
+            reports.push({ location, description, photo });
+            localStorage.setItem('roadReports', JSON.stringify(reports));
+
+          
+            window.location.href = 'laporanberhasil.html';
+         
+        });
+    </script>
+    
+</body>
+</html>
